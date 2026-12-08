@@ -11,6 +11,7 @@ public class UIData : MonoBehaviour
     public int itemWater;
     public int myMoney = 10000;
 
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -96,6 +97,34 @@ public class UIData : MonoBehaviour
         vendingMachineCoin = 0;
         ShowMessageText($"{vendingMachineCoin}원 => 돈 반환");
         ShowitemCountText(itemCola, itemWater);
+    }
+    public void SellCola(int coin)
+    {
+        if (itemCola > 0 )
+        {
+            myMoney += coin;
+            ShowMessageText($"콜라 판매");
+            itemCola -= 1;
+            ShowitemCountText(itemCola, itemWater);
+        }
+        else
+        {
+            ShowMessageText($"콜라가 부족합니다.");
+        }
+    }
+    public void SellWater(int coin)
+    {
+        if (itemWater > 0)
+        {
+            myMoney += coin;
+            ShowMessageText($"물 판매");
+            itemWater -= 1;
+            ShowitemCountText(itemCola, itemWater);
+        }
+        else
+        {
+            ShowMessageText($"물이 부족합니다.");
+        }
     }
 
 }
