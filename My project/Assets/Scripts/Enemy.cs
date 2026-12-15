@@ -3,6 +3,7 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     public int health = 100;
+    public float speed = 2f;
 
     public Calculator calculator;
 
@@ -15,7 +16,11 @@ public class Enemy : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        transform.position += Vector3.down * speed * Time.deltaTime;
+        if (transform.position.y < -10f)
+        {
+            Destroy(gameObject);
+        }
     }
 
     public void Damaged(int damage)

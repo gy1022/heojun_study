@@ -8,6 +8,7 @@ public class Shooter : MonoBehaviour
     private Vector2 moveInput;
 
     [SerializeField] private float moveSpeed = 3f;
+    public int health = 100;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -71,5 +72,18 @@ public class Shooter : MonoBehaviour
 
         // TODO 14: 방향, 속도, 프레임 시간을 사용해 위치 변경
         transform.position += direction.normalized * moveSpeed * Time.deltaTime;
+    }
+
+    public void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.tag == "Enemy")
+        {
+            health -= 10;      
+
+            if (health <= 0)
+            {
+                Destroy(gameObject);
+            }
+        }
     }
 }
