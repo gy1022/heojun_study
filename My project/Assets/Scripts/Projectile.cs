@@ -14,7 +14,7 @@ public class Projectile : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        transform.position += new Vector3(0.0f, 1.0f, 0.0f) * Time.deltaTime * speed;
+        transform.position += new Vector3(1.0f, 0.0f, 0.0f) * Time.deltaTime * speed;
 
         lifeTime -= Time.deltaTime;
 

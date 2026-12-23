@@ -16,11 +16,7 @@ public class Enemy : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        transform.position += Vector3.down * speed * Time.deltaTime;
-        if (transform.position.y < -10f)
-        {
-            Destroy(gameObject);
-        }
+        transform.position -= new Vector3(1.0f, 0.0f, 0.0f) * Time.deltaTime * speed;
     }
 
     public void Damaged(int damage)
